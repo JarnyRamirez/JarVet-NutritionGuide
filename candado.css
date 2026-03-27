@@ -1,0 +1,76 @@
+/* ══════════════ PANTALLA DE CONTRASEÑA ══════════════ */
+#pantalla-bloqueo {
+  position: fixed;
+  inset: 0;
+  background: var(--negro);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.bloqueo-card {
+  background: var(--crema);
+  padding: 40px 30px;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.bloqueo-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+.bloqueo-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--negro);
+  margin-bottom: 8px;
+}
+.bloqueo-desc {
+  font-size: 13px;
+  color: rgba(0,0,0,0.6);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.bloqueo-input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 6px;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+.bloqueo-input:focus {
+  border-color: var(--verde);
+}
+.bloqueo-btn {
+  width: 100%;
+  background: var(--verde);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.bloqueo-btn:hover {
+  background: var(--verde-claro);
+}
+.error-msg {
+  color: #9a1a1a;
+  font-size: 12px;
+  margin-top: 12px;
+  display: none;
+}

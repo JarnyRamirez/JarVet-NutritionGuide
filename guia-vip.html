@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Tu mascota come bien o solo come? — JARVET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Syne:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Aquí conectamos tu nuevo archivo CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Conectas tu nuevo archivo de la pantalla de bloqueo -->
+  <link rel="stylesheet" href="candado.css">
+</head>
+<body>
+
+<!-- PANTALLA DE BLOQUEO -->
+<div id="pantalla-bloqueo">
+  <div class="bloqueo-card">
+    <div class="bloqueo-icon">🔒</div>
+    <h2 class="bloqueo-titulo">Acceso Privado</h2>
+    <p class="bloqueo-desc">Ingresa la contraseña que recibiste por WhatsApp para desbloquear tu guía.</p>
+    
+    <input type="password" id="input-clave" class="bloqueo-input" placeholder="Tu contraseña aquí">
+    <button onclick="verificarClave()" class="bloqueo-btn">Desbloquear Guía</button>
+    <div id="mensaje-error" class="error-msg">Contraseña incorrecta. Inténtalo de nuevo.</div>
+  </div>
+</div>
+
+<!-- CONTENIDO DEL EBOOK (Envuelto para que esté oculto al inicio) -->
+<div id="contenido-ebook" style="display: none;">
+
+<div class="controls no-print">
+  <button class="ctrl-btn" onclick="window.print()">🖨️ Guardar como PDF</button>
+</div>
+
+<!-- ══════════════════════════════
+     PORTADA
+══════════════════════════════ -->
+<div class="page portada">
+  <div class="portada-nav animar-scroll">
+    <div>
+      <div class="brand">JARVET</div>
+      <span class="brand-sub">Animal Nutrition</span>
+    </div>
+    <div class="portada-badge">Guía Práctica</div>
+  </div>
+
+  <div class="portada-centro">
+    <div class="portada-eyebrow animar-scroll">Nutrición Animal · Por Br. Jarny Ramírez</div>
+    <h1 class="portada-h1 animar-scroll">¿Tu mascota<br>come bien<br>o solo <em>come?</em></h1>
+    <p class="portada-bajada animar-scroll">Lo que nadie te explica en la tienda: cómo leer etiquetas, reconocer señales de alerta nutricional y 2 casos clínicos reales con resultados comprobados.</p>
+    <div class="portada-pills animar-scroll">
+      <div class="pill">🥗 Lectura de etiquetas</div>
+      <div class="pill">🔍 8 señales de alerta</div>
+      <div class="pill">📋 2 casos clínicos reales</div>
+      <div class="pill">✅ Lista de verificación</div>
+    </div>
+  </div>
+
+  <div class="portada-footer animar-scroll">
+    <div>
+      <div class="autor-nombre">Br. Jarny Ramírez</div>
+      <div class="autor-titulo">Médico Veterinario Zootecnista · Especialista en Nutrición Animal</div>
+    </div>
+    <div class="portada-precio">S/ 19<span>Guía digital</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PÁG 2 — EL ERROR MÁS COMÚN
+══════════════════════════════ -->
+<div class="page pi">
+  <div class="pi-header animar-scroll">
+    <div class="pi-brand">JARVET · ANIMAL NUTRITION</div>
+    <div class="pi-num">02</div>
+  </div>
+
+  <div class="sec-tag animar-scroll">El problema</div>
+  <h2 class="pi-h2 animar-scroll">El error que comete<br>el <em>90%</em> de dueños en Perú</h2>
+  <p class="pi-intro animar-scroll">No es por falta de amor. Es por falta de información. Estos son los errores más frecuentes que veo en consulta, y por qué importan más de lo que parece.</p>
+
+  <div class="card animar-scroll">
+    <div class="card-t"><div class="card-num">1</div> Humanizar la dieta</div>
+    <div class="card-body">Darles sobras de comida humana — con sal, ajo, cebolla y condimentos — es la causa número uno de obesidad, problemas digestivos y enfermedades crónicas en mascotas peruanas. <strong>Los gatos son carnívoros estrictos.</strong> Una dieta alta en arroz, papa y caldo no solo es inadecuada — puede provocar diabetes y trastornos metabólicos.</div>
+  </div>
+
+  <div class="card animar-scroll">
+    <div class="card-t"><div class="card-num">2</div> "Come su croqueta todos los días" no es suficiente</div>
+    <div class="card-body">No hay conciencia sobre la <strong>calidad</strong> de las croquetas, ni una ración exacta según los requerimientos del animal. El número de comidas importa. La condición corporal importa. Lo que parece barato hoy, sale muy caro en gastos veterinarios mañana.</div>
+  </div>
+
+  <div class="card animar-scroll">
+    <div class="card-t"><div class="card-num">3</div> Bajar la ración de golpe</div>
+    <div class="card-body">Reducir drásticamente la comida — especialmente en gatos — puede desencadenar <strong>lipidosis hepática</strong>: una acumulación de grasa en el hígado que puede ser fatal. El cambio siempre debe ser gradual, con estrategia y supervisión.</div>
+  </div>
+
+  <div class="alerta-d alerta animar-scroll">
+    <strong>Estrategia correcta para reducir peso:</strong> Aumentar la frecuencia de tomas con porciones pequeñas. Usar comedores interactivos para reducir la velocidad de ingesta. Considerar alimento húmedo para mejorar saciedad. Nunca reducir más del 10-15% de la ración semanal.
+  </div>
+
+  <div class="alerta alerta-r animar-scroll">
+    <strong>🚨 Alimentos tóxicos que parecen inofensivos:</strong> Ajo y cebolla (anemia), leche de vaca (diarrea), atún enlatado frecuente (deficiencias metabólicas felinas), uvas y pasas (fallo renal), chocolate, xilitol.
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PÁG 3 — CÓMO LEER ETIQUETAS
+══════════════════════════════ -->
+<div class="page pi">
+  <div class="pi-header animar-scroll">
+    <div class="pi-brand">JARVET · ANIMAL NUTRITION</div>
+    <div class="pi-num">03</div>
+  </div>
+
+  <div class="sec-tag animar-scroll">Sección 1 · Etiquetas</div>
+  <h2 class="pi-h2 animar-scroll">Cómo leer una etiqueta<br><em>como un veterinario</em></h2>
+  <p class="pi-intro animar-scroll">Lo primero que evalúo cuando un dueño me trae el empaque del alimento de su mascota es esto — en este orden.</p>
+
+  <div class="bloque animar-scroll">
+    <strong>1. Los ingredientes — de dónde viene la proteína</strong><br>
+    Los ingredientes se listan de mayor a menor cantidad. Si el primer ingrediente es maíz, trigo o arroz, la fuente principal de ese alimento es vegetal. Busca que el primer ingrediente sea <strong>carne o proteína animal real</strong> — no "harina de carne", no "subproductos".
+  </div>
+
+  <div class="alerta alerta-r animar-scroll">
+    <strong>🚨 Cuidado con:</strong> "Harina de huesos", "harina de plumas", "vísceras no especificadas" — aumentan el % de proteína en el análisis, pero son de muy baja digestibilidad y absorción. Son proteína vacía.
+  </div>
+
+  <div class="bloque animar-scroll">
+    <strong>2. La calidad de proteína no se mide solo en porcentaje</strong><br>
+    El % de proteína cruda en la etiqueta no dice de dónde viene ni qué tan bien la absorbe tu mascota. La calidad real depende del <strong>perfil de aminoácidos</strong> — a más completos y esenciales, mejor calidad. Esto se confirma con análisis bromatológico, pero en la etiqueta, la fuente de la proteína es la primera pista.
+  </div>
+
+  <div class="tabla animar-scroll">
+    <div class="tabla-head">📋 Qué buscar en la etiqueta — guía rápida</div>
+    <div class="tabla-fila">
+      <div class="tf-campo">Primer ingrediente</div>
+      <div class="tf-valor tf-bien">Carne o proteína animal real identificada</div>
+    </div>
+    <div class="tabla-fila">
+      <div class="tf-campo">Proteína cruda</div>
+      <div class="tf-valor tf-ok">Perros: mín. 18% · Gatos: mín. 26%</div>
+    </div>
+    <div class="tabla-fila">
+      <div class="tf-campo">Aceites añadidos</div>
+      <div class="tf-valor tf-mal">⚠ No beneficioso — señal de baja calidad</div>
+    </div>
+    <div class="tabla-fila">
+      <div class="tf-campo">"Harina de carne"</div>
+      <div class="tf-valor tf-mal">⚠ Proteína de baja digestibilidad</div>
+    </div>
+    <div class="tabla-fila">
+      <div class="tf-campo">Aval AAFCO / FEDIAF</div>
+      <div class="tf-valor tf-bien">Garantiza balance nutricional completo</div>
+    </div>
+    <div class="tabla-fila">
+      <div class="tf-campo">Colorantes artificiales</div>
+      <div class="tf-valor tf-mal">⚠ Sin función nutricional — evitar</div>
+    </div>
+  </div>
+
+  <div class="alerta animar-scroll">
+    <strong>Marketing que no garantiza calidad:</strong> "Sabor a pollo" puede ser solo aromatizante. "Natural" no tiene regulación en alimentos para mascotas. "Rico en proteínas" sin especificar la fuente no dice nada. <strong>Lee los ingredientes, no el empaque.</strong>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PÁG 4 — SEÑALES DE ALERTA
+══════════════════════════════ -->
+<div class="page pi">
+  <div class="pi-header animar-scroll">
+    <div class="pi-brand">JARVET · ANIMAL NUTRITION</div>
+    <div class="pi-num">04</div>
+  </div>
+
+  <div class="sec-tag animar-scroll">Sección 2 · Señales</div>
+  <h2 class="pi-h2 animar-scroll">8 señales de que tu mascota<br><em>no está bien nutrida</em></h2>
+  <p class="pi-intro animar-scroll">Tu mascota no puede decirte que algo está mal. Pero su cuerpo habla — si sabes dónde mirar. Estas son las señales que evalúo en cada consulta.</p>
+
+  <div class="señal animar-scroll">
+    <div class="s-icono">🪮</div>
+    <div>
+      <div class="s-nombre">Pelaje opaco o caída excesiva</div>
+      <div class="s-desc">El pelaje sano refleja luz. Sin brillo o con caída fuera de época de muda indica déficit de ácidos grasos esenciales — Omega 3 y 6.</div>
+      <span class="nivel n-medio">Señal media</span>
+    </div>
+  </div>
+
+  <div class="señal animar-scroll">
+    <div class="s-icono">💩</div>
+    <div>
+      <div class="s-nombre">Heces blandas, duras o con moco frecuentes</div>
+      <div class="s-desc">La consistencia ideal es firme y moldeable. Las variaciones frecuentes indican baja digestibilidad o intolerancia a algún ingrediente del alimento.</div>
+      <span class="nivel n-alto">Señal importante</span>
+    </div>
+  </div>
+
+  <div class="señal animar-scroll">
+    <div class="s-icono">⚖️</div>
+    <div>
+      <div class="s-nombre">Sobrepeso u obesidad — "rellenito no es sano"</div>
+      <div class="s-desc">En Perú hay una tendencia a normalizar el sobrepeso en mascotas. No debes ver las costillas, pero sí sentirlas al tacto sin capa de grasa gruesa. El sobrepeso predispone a diabetes, cardiopatías y problemas articulares.</div>
+      <span class="nivel n-alto">Señal importante</span>
+    </div>
+  </div>
+
+  <div class="señal animar-scroll">
+    <div class="s-icono">😴</div>
+    <div>
+      <div class="s-nombre">Letargo o poca energía sin causa aparente</div>
+      <div class="s-desc">Una mascota bien nutrida tiene energía acorde a su edad. El cansancio crónico puede señalar déficit calórico o de micronutrientes esenciales.</div>
+      <span class="nivel n-medio">Señal media</span>
+    </div>
+  </div>
+
+  <div class="señal animar-scroll">
+    <div class="s-icono">🐾</div>
+    <div>
+      <div class="s-nombre">Se lame las patas frecuentemente</div>
+      <div class="s-desc">Puede estar relacionado con alergias alimentarias — especialmente a proteínas de baja calidad o aditivos artificiales en el alimento.</div>
+      <span class="nivel n-alto">Señal importante</span>
+    </div>
+  </div>
+
+  <div class="señal animar-scroll">
+    <div class="s-icono">🍽️</div>
+    <div>
+      <div class="s-nombre">Come mucho pero siempre parece con hambre</div>
+      <div class="s-desc">Si el alimento tiene baja densidad nutricional, tu mascota necesita más volumen para sentirse satisfecha. Señal clara de que la calidad no cubre sus requerimientos reales.</div>
+      <span class="nivel n-medio">Señal media</span>
+    </div>
+  </div>
+
+  <div class="señal animar-scroll">
+    <div class="s-icono">📉</div>
+    <div>
+      <div class="s-nombre">Pérdida de masa muscular (sarcopenia)</div>
+      <div class="s-desc">Especialmente en mascotas mayores. Si se ven "flacas" aunque coman normal, el alimento no aporta suficiente proteína de calidad para mantener el tejido muscular.</div>
+      <span class="nivel n-alto">Señal importante</span>
+    </div>
+  </div>
+
+  <div class="señal animar-scroll">
+    <div class="s-icono">🦷</div>
+    <div>
+      <div class="s-nombre">Mal aliento persistente</div>
+      <div class="s-desc">El tipo de alimento influye en el microbioma oral. Dietas altas en carbohidratos fermentables favorecen bacterias anaeróbicas que generan mal olor crónico.</div>
+      <span class="nivel n-info">Para observar</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PÁG 5 — CASO CLÍNICO 1
+══════════════════════════════ -->
+<div class="page pi">
+  <div class="pi-header animar-scroll">
+    <div class="pi-brand">JARVET · ANIMAL NUTRITION</div>
+    <div class="pi-num">05</div>
+  </div>
+
+  <div class="sec-tag animar-scroll">Casos clínicos reales</div>
+  <h2 class="pi-h2 animar-scroll">Caso 1: Felino con<br><em>enfermedad renal crónica</em></h2>
+  <p class="pi-intro animar-scroll">Este es un caso real de mi consulta. Muestra cómo una intervención nutricional precisa puede cambiar radicalmente la calidad de vida — y los resultados de laboratorio.</p>
+
+  <div class="caso animar-scroll">
+    <div class="caso-header">
+      <div class="caso-paw">🐱</div>
+      <div class="caso-meta">
+        <div class="caso-nombre">Paciente felino · 11 años</div>
+        <div class="caso-datos">Macho · 2.6 kg · Actividad baja (geriátrico)</div>
+      </div>
+    </div>
+    <div class="caso-body">
+      <div class="caso-col">
+        <div class="caso-label">Diagnóstico</div>
+        <div class="caso-texto">Enfermedad renal crónica estadio II-III. <strong>Niveles elevados de creatinina en sangre.</strong> Deshidratación. Estado de ánimo bajo. Actividad mínima.</div>
+      </div>
+      <div class="caso-col">
+        <div class="caso-label">El desafío nutricional</div>
+        <div class="caso-texto">En IRC no se puede sobrecargar el riñón con proteína, pero tampoco se puede dejar sin energía al paciente. El equilibrio es crítico.</div>
+      </div>
+      <div class="caso-col" style="grid-column: 1/-1">
+        <div class="caso-label">Intervención realizada</div>
+        <div class="caso-texto">
+          <strong>Nivelación de proteínas limpias</strong> — reducción de proteína cárnica a niveles seguros para el riñón, priorizando fuentes de alta digestibilidad.<br><br>
+          <strong>Suplementación con Omega-3</strong> (EPA y DHA del aceite de pescado) — fundamentales en IRC felina: reducen la inflamación renal, disminuyen la presión intraglomerular y retrasan la progresión de la enfermedad.<br><br>
+          <strong>L-Carnitina</strong> como aminoácido de soporte metabólico. Mejora de palatabilidad para asegurar ingesta adecuada en un paciente con poco apetito.
+        </div>
+      </div>
+      <div class="caso-resultado">
+        <div class="caso-resultado-t">✅ Resultados obtenidos</div>
+        <div class="caso-resultado-body">Mejoría notable en ánimo y agilidad. <strong>Niveles de creatinina normalizados en laboratorio.</strong> Control de triglicéridos. Recuperación del apetito. El paciente salió de la zona de riesgo y mejoró significativamente su calidad de vida.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alerta animar-scroll">
+    <strong>¿Qué aprendemos de este caso?</strong> La nutrición en un paciente con enfermedad renal no es "darle menos comida". Es elegir el tipo correcto de nutrientes, en las proporciones correctas, con suplementación específica. La diferencia entre hacerlo bien y hacerlo mal puede medirse en laboratorio — y en años de vida.
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PÁG 6 — CASO CLÍNICO 2
+══════════════════════════════ -->
+<div class="page pi">
+  <div class="pi-header animar-scroll">
+    <div class="pi-brand">JARVET · ANIMAL NUTRITION</div>
+    <div class="pi-num">06</div>
+  </div>
+
+  <div class="sec-tag animar-scroll">Casos clínicos reales</div>
+  <h2 class="pi-h2 animar-scroll">Caso 2: Canino con<br><em>condición hepática</em></h2>
+  <p class="pi-intro animar-scroll">Una perrita geriátrica con enfermedad hepática y dieta casera mal formulada. Así logramos estabilizarla y mejorar su calidad de vida con nutrición de precisión.</p>
+
+  <div class="caso animar-scroll">
+    <div class="caso-header">
+      <div class="caso-paw">🐶</div>
+      <div class="caso-meta">
+        <div class="caso-nombre">Paciente canino · Hembra · 8 años</div>
+        <div class="caso-datos">4.1 kg · Dieta casera · 1h actividad diaria · Paciente hepática</div>
+      </div>
+    </div>
+    <div class="caso-body">
+      <div class="caso-col">
+        <div class="caso-label">Situación inicial</div>
+        <div class="caso-texto">Dieta casera con pollo, clara de huevo, brócoli, plátano y aceite de oliva. <strong>Condición corporal: 4.5/9</strong> — ligeramente por debajo del ideal. Vómitos post-comida frecuentes. Signos de estrés al comer.</div>
+      </div>
+      <div class="caso-col">
+        <div class="caso-label">Cálculo energético</div>
+        <div class="caso-texto">REM base: 230 Kcal. Aumentado a <strong>250 Kcal</strong> para prevenir sarcopenia (pérdida muscular geriátrica). 3 tomas diarias para no sobrecargar el hígado.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="caso-label animar-scroll" style="margin: 16px 0 10px; padding-left: 2px;">Plan nutricional aplicado — Ración diaria total: ~250 Kcal · 3 tomas</div>
+
+  <div class="card animar-scroll" style="margin-bottom:10px; border-left-color: var(--verde-teal);">
+    <div class="card-t" style="margin-bottom:10px;">🍽️ Ingredientes diarios (pesados ya cocidos)</div>
+    <div class="card-body">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; font-size:13.5px; color:rgba(0,0,0,0.7); line-height:1.7;">
+        <div>🐔 Pechuga de pollo sin piel: <strong>35g</strong> <span style="color:rgba(0,0,0,0.5); font-size:11px;">(~11.5g / comida)</span></div>
+        <div>🥚 Clara de huevo cocida: <strong>60g</strong> <span style="color:rgba(0,0,0,0.5); font-size:11px;">(~20g / comida)</span></div>
+        <div>🍚 Arroz blanco muy cocido: <strong>115g</strong> <span style="color:rgba(0,0,0,0.5); font-size:11px;">(~38g / comida)</span></div>
+        <div>🎃 Zapallo cocido: <strong>40g</strong> <span style="color:rgba(0,0,0,0.5); font-size:11px;">(~13g / comida)</span></div>
+        <div style="grid-column:1/-1">🫒 Aceite de oliva extra virgen crudo: <strong>6g</strong> <span style="color:rgba(0,0,0,0.5); font-size:11px;">(~2g / comida · añadir crudo al servir)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dieta-grid animar-scroll">
+    <div class="dieta-card">
+      <div class="dieta-pct">45–50<span>%</span></div>
+      <div class="dieta-nombre">Carbohidratos</div>
+      <div class="dieta-items">Fuente principal de energía. El arroz muy cocido no genera amoníaco — clave en hepatopatía para prevenir encefalopatía hepática.</div>
+    </div>
+    <div class="dieta-card">
+      <div class="dieta-pct">20–25<span>%</span></div>
+      <div class="dieta-nombre">Proteína AVB</div>
+      <div class="dieta-items">Clara de huevo + pechuga: estándar de oro en hepatopatía. Alto valor biológico, mínimos desechos nitrogenados, bajísimo en cobre.</div>
+    </div>
+    <div class="dieta-card">
+      <div class="dieta-pct">25–30<span>%</span></div>
+      <div class="dieta-nombre">Grasas</div>
+      <div class="dieta-items">Aceite de oliva crudo. Densidad calórica sin sobrecargar digestión. No usar en pacientes con obstrucción biliar o pancreatitis.</div>
+    </div>
+    <div class="dieta-card">
+      <div class="dieta-pct">Fibra</div>
+      <div class="dieta-nombre">Estratégica</div>
+      <div class="dieta-items">Zapallo = fibra soluble fermentable. Baja el pH colónico → convierte NH₃ en NH₄⁺ no absorbible → desintoxicación natural.</div>
+    </div>
+  </div>
+
+  <div class="alerta animar-scroll" style="margin-top:10px;">
+    <strong>💊 Suplementación obligatoria diaria</strong><br>
+    <span style="font-size:13px; line-height:1.8; display:block; margin-top:6px;">
+      <strong>Calcio (Carbonato de calcio):</strong> 375 mg de calcio elemental/día. Si la pastilla es de 500 mg de calcio elemental, triturar y dar ¾ de pastilla repartida en las 3 comidas. Equilibra ratio Ca:P (objetivo 1.2:1 – 1.4:1).<br>
+      <strong>Complejo B:</strong> Dosis veterinaria estándar para razas pequeñas o ¼ pastilla humana/día. La orina puede tornarse amarillo fluorescente — es normal.<br>
+      <strong>Hepatoprotectores:</strong> Silimarina (Cardo Mariano) + Vitamina E + Omega 3 (EPA/DHA) según posología indicada en receta.
+    </span>
+  </div>
+
+  <div class="dieta-card dieta-evitar animar-scroll" style="margin-top:10px; border-radius:6px; padding:14px 16px;">
+    <div class="dieta-nombre">🚫 Estrictamente prohibido</div>
+    <div class="dieta-items">Carnes rojas · Vísceras · Lácteos · Plátano · Brócoli/coliflor · Sal · Ajo · Cebolla · Comidas de lata · Premios comerciales · Sobras de mesa</div>
+  </div>
+
+  <div class="caso-resultado animar-scroll" style="margin-top:14px; background:rgba(30,92,58,0.07); border:1px solid rgba(30,92,58,0.15); border-radius:6px; padding:14px 18px;">
+    <div class="caso-resultado-t" style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--verde);font-weight:600;margin-bottom:7px;">✅ Resultados obtenidos</div>
+    <div class="caso-resultado-body" style="font-size:13.5px;line-height:1.68;color:rgba(0,0,0,.75);">Mejora notable en calidad de vida. <strong>Cero vómitos post-comida.</strong> Heces más firmes, menos olor, color normal. Menor estrés y ansiedad al saludar a sus dueños. Menos visitas de emergencia al veterinario.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PÁG 7 — CHECKLIST
+══════════════════════════════ -->
+<div class="page pi">
+  <div class="pi-header animar-scroll">
+    <div class="pi-brand">JARVET · ANIMAL NUTRITION</div>
+    <div class="pi-num">07</div>
+  </div>
+
+  <div class="sec-tag animar-scroll">Lista de verificación</div>
+  <h2 class="pi-h2 animar-scroll">Evalúa a tu mascota<br><em>hoy mismo</em></h2>
+  <p class="pi-intro animar-scroll">Responde con honestidad. Si tienes 3 o más puntos sin marcar, tu mascota se beneficiaría de una evaluación nutricional.</p>
+
+  <div class="check-grupo animar-scroll">
+    <div class="check-titulo">🏷️ El alimento</div>
+    <div class="check-item"><div class="check-box"></div>El primer ingrediente es proteína animal real (no harina, no cereal)</div>
+    <div class="check-item"><div class="check-box"></div>Tiene aval AAFCO o FEDIAF en el empaque</div>
+    <div class="check-item"><div class="check-box"></div>No contiene colorantes, conservantes artificiales ni aceites añadidos</div>
+    <div class="check-item"><div class="check-box"></div>La proteína cruda supera el mínimo para su especie</div>
+    <div class="check-item"><div class="check-box"></div>Es adecuado para su etapa de vida (cachorro / adulto / senior)</div>
+  </div>
+
+  <div class="check-grupo animar-scroll">
+    <div class="check-titulo">🐾 El cuerpo</div>
+    <div class="check-item"><div class="check-box"></div>Sientes sus costillas sin ver la "tabla de costillas"</div>
+    <div class="check-item"><div class="check-box"></div>Su pelaje tiene brillo y no cae de forma excesiva</div>
+    <div class="check-item"><div class="check-box"></div>Sus heces son firmes y consistentes</div>
+    <div class="check-item"><div class="check-box"></div>Tiene energía normal para su edad</div>
+    <div class="check-item"><div class="check-box"></div>No se rasca ni lame las patas con frecuencia</div>
+  </div>
+
+  <div class="check-grupo animar-scroll">
+    <div class="check-titulo">🍽️ La porción</div>
+    <div class="check-item"><div class="check-box"></div>Calculas la porción según su peso y nivel de actividad (no al ojo)</div>
+    <div class="check-item"><div class="check-box"></div>No le das comida humana con sal, condimentos o ingredientes tóxicos</div>
+    <div class="check-item"><div class="check-box"></div>Cualquier cambio de dieta lo haces de forma gradual</div>
+    <div class="check-item"><div class="check-box"></div>Tiene acceso a agua fresca limpia siempre disponible</div>
+  </div>
+
+  <div class="alerta animar-scroll">
+    <strong>¿Tienes dudas sobre algún punto?</strong> No tienes que resolverlo solo. Una consulta de nutrición veterinaria puede ahorrarte años de problemas de salud en tu mascota — y gastos veterinarios mucho mayores. Lo que parece barato hoy, sale caro mañana.
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     PÁG 8 — CTA FINAL
+══════════════════════════════ -->
+<div class="page p-cta">
+  <div class="cta-icon animar-scroll">🐾</div>
+  <h2 class="cta-h2 animar-scroll">¿Quieres que revisemos<br>el caso de tu <em>engreído?</em></h2>
+  <p class="cta-p animar-scroll">Esta guía es el primer paso. El siguiente es una evaluación personalizada — como los casos clínicos de esta guía — donde analizamos su situación real y diseñamos un plan específico para él o ella.</p>
+
+  <div class="cta-servicios animar-scroll">
+    <div class="cta-svc">
+      <div class="cta-svc-icon">💬</div>
+      <div>
+        <div class="cta-svc-nombre">Consulta por WhatsApp</div>
+        <div class="cta-svc-desc">Orientación profesional · Respuesta en 24h</div>
+      </div>
+    </div>
+    <div class="cta-svc">
+      <div class="cta-svc-icon">🎥</div>
+      <div>
+        <div class="cta-svc-nombre">Videollamada 45 minutos</div>
+        <div class="cta-svc-desc">Evaluación completa · Zoom o Google Meet</div>
+      </div>
+    </div>
+    <div class="cta-svc">
+      <div class="cta-svc-icon">📋</div>
+      <div>
+        <div class="cta-svc-nombre">Plan nutricional personalizado</div>
+        <div class="cta-svc-desc">Como los casos clínicos de esta guía · Seguimiento 7 días</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-linea animar-scroll"></div>
+
+  <div class="cta-wpp animar-scroll">
+    <p>Escríbeme directamente a WhatsApp</p>
+    <strong>+51 974 471 418</strong>
+  </div>
+
+  <div class="cta-linea animar-scroll"></div>
+  <div class="cta-firma animar-scroll">Br. Jarny Ramírez · JARVET Animal Nutrition</div>
+</div>
+
+<!-- Script para las animaciones -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const elementsToAnimate = document.querySelectorAll(".animar-scroll");
+    elementsToAnimate.forEach(el => observer.observe(el));
+  });
+</script>
+
+<script>
+  function verificarClave() {
+    // AQUÍ DEFINES TU CONTRASEÑA
+    const claveCorrecta = "JARVET2026"; 
+    
+    const input = document.getElementById('input-clave').value;
+    const mensajeError = document.getElementById('mensaje-error');
+    
+    if (input === claveCorrecta) {
+      // Si la clave es correcta, ocultamos el bloqueo y mostramos el Ebook
+      document.getElementById('pantalla-bloqueo').style.display = 'none';
+      document.getElementById('contenido-ebook').style.display = 'block';
+    } else {
+      // Si es incorrecta, mostramos el mensaje de error
+      mensajeError.style.display = 'block';
+    }
+  }
+
+  // Permitir que el usuario presione "Enter" para enviar
+  document.getElementById("input-clave").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      verificarClave();
+    }
+  });
+</script>
+
+</body>
+</html>
